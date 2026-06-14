@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Entradas - Caninos Rock</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="secciones.css" />
+</head>
+<body>
+	<div class="bg-entradas">
+		<nav class="nav-transparent">
+			<ul>
+				<li><a href="home.html">HOME</a></li>
+				<li><a href="entradas.html" class="nav-active">ENTRADAS</a></li>
+				<li><a href="adopciones.html">ADOPCIONES</a></li>
+				<li><a href="tienda.html">TIENDA</a></li>
+				<li><a href="contacto.html">CONTACTO</a></li>
+			</ul>
+			<div class="nav-icons">
+				<a href="#"><img src="utilidades/carticon.png" alt="Carrito" /></a>
+				<a href="#"><img src="utilidades/usericon.png" alt="Usuario" /></a>
+			</div>
+		</nav>
+		<section class="entradas">
+			<div class="entradas-header">
+				<p class="entradas-eyebrow animar-entrada">ENTRADAS CANINOS ROCK 2026</p>
+				<h1 class="entradas-title animar-entrada">CONSEGUI TUS ENTRADAS ACA</h1>
+				<hr class="entradas-divider animar-entrada" />
+			</div>
+		</section>
+		<section class="entradas-body">
+			<div class="tickets-list">
+				<div class="ticket-card animar-entrada">
+					<img src="utilidades/dia3.png" alt="Ticket Dia 1" class="ticket-img" />
+					<div class="ticket-info">
+						<p class="ticket-name">TICKET DIA 1</p>
+						<p class="ticket-desc">ACCESO AL DÍA SABADO 21 DE SEPTIEMBRE</p>
+					</div>
+					<div class="ticket-cantidad">
+						<button class="qty-btn" onclick="cambiarCantidad(0, -1)">−</button>
+						<span class="qty-num" id="qty-0">0</span>
+						<button class="qty-btn" onclick="cambiarCantidad(0, 1)">+</button>
+					</div>
+					<div class="ticket-precio">
+						<span class="precio">$100.000</span>
+						<span class="stock">En stock</span>
+					</div>
+				</div>
+
+				<div class="ticket-card animar-entrada">
+					<img src="utilidades/dia3.png" alt="Ticket Dia 2" class="ticket-img" />
+					<div class="ticket-info">
+						<p class="ticket-name">TICKET DIA 2</p>
+						<p class="ticket-desc">ACCESO AL DÍA DOMINGO 22 DE SEPTIEMBRE</p>
+					</div>
+					<div class="ticket-cantidad">
+						<button class="qty-btn" onclick="cambiarCantidad(1, -1)">−</button>
+						<span class="qty-num" id="qty-1">0</span>
+						<button class="qty-btn" onclick="cambiarCantidad(1, 1)">+</button>
+					</div>
+					<div class="ticket-precio">
+						<span class="precio">$100.000</span>
+						<span class="stock">En stock</span>
+					</div>
+				</div>
+
+				<div class="ticket-card animar-entrada">
+					<img src="utilidades/dia3.png" alt="Ticket Finde Semana" class="ticket-img" />
+					<div class="ticket-info">
+						<p class="ticket-name">TICKET FINDE SEMANA</p>
+						<p class="ticket-desc">ACCESO COMPLETO A AMBOS DIAS DEL FESTIVAL</p>
+					</div>
+					<div class="ticket-cantidad">
+						<button class="qty-btn" onclick="cambiarCantidad(2, -1)">−</button>
+						<span class="qty-num" id="qty-2">0</span>
+						<button class="qty-btn" onclick="cambiarCantidad(2, 1)">+</button>
+					</div>
+					<div class="ticket-precio">
+						<span class="precio">$200.000</span>
+						<span class="stock">En stock</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="resumen-card animar-entrada">
+				<p class="resumen-title">RESUMEN DE MI COMPRA</p>
+				<hr class="resumen-divider" />
+				<div class="resumen-items" id="resumen-items"></div>
+				<hr class="resumen-divider" />
+				<div class="resumen-total">
+					<span class="total-label">Total</span>
+					<span class="total-valor" id="total-valor">$0</span>
+				</div>
+				<button class="btn-finalizar" id="btn-finalizar" onclick="irACompra()" style="display:none;">FINALIZAR COMPRA</button>
+			</div>
+		</section>
+	</div>
+
+	<footer>
+		<img src="utilidades/footer.png" alt="Footer" />
+	</footer>
+
+	<script src="entradas.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Finalizar Compra - Caninos Rock</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="secciones.css" />
+</head>
+<body>
+	<div class="bg-entradas">
+		<nav class="nav-transparent">
+			<ul>
+				<li><a href="home.html">HOME</a></li>
+				<li><a href="entradas.html">ENTRADAS</a></li>
+				<li><a href="adopciones.html">ADOPCIONES</a></li>
+				<li><a href="tienda.html">TIENDA</a></li>
+				<li><a href="contacto.html">CONTACTO</a></li>
+			</ul>
+			<div class="nav-icons">
+				<a href="#"><img src="utilidades/carticon.png" alt="Carrito" /></a>
+				<a href="#"><img src="utilidades/usericon.png" alt="Usuario" /></a>
+			</div>
+		</nav>
+
+		<section class="entradas">
+			<div class="entradas-header">
+				<p class="entradas-eyebrow animar-entrada">CANINOS ROCK 2026</p>
+				<h1 class="entradas-title animar-entrada">FINALIZAR COMPRA</h1>
+				<hr class="entradas-divider animar-entrada" />
+			</div>
+		</section>
+
+		<section class="compra-body">
+
+			<div class="compra-form-wrapper">
+
+				<!-- PASO 1: Formulario datos personales -->
+				<div class="form-card animar-entrada" id="step-1-form">
+					<div class="form-card-header">
+						<div class="form-card-header-left">
+							<div class="envio-step-num">1</div>
+							<div>
+								<p class="form-card-title">Datos personales</p>
+								<p class="form-card-subtitle">Te pedimos únicamente información importante para terminar la compra</p>
+							</div>
+						</div>
+						<p class="autofill-hint" onclick="rellenarFormulario()">Rellenar formulario</p>
+					</div>
+
+					<div class="compra-form-field">
+						<label class="compra-form-label" for="email">Correo electrónico*</label>
+						<input class="compra-form-input" id="email" type="email" placeholder="usuario@gmail.com" />
+					</div>
+
+					<div class="compra-form-row">
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="nombre">Nombre*</label>
+							<input class="compra-form-input" id="nombre" type="text" placeholder="Nombre" />
+						</div>
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="apellido">Apellido*</label>
+							<input class="compra-form-input" id="apellido" type="text" placeholder="Apellido" />
+						</div>
+					</div>
+
+					<div class="compra-form-row">
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="documento">Numero de documento*</label>
+							<input class="compra-form-input" id="documento" type="text" placeholder="12345678" />
+						</div>
+						<div class="compra-form-field compra-form-field--small">
+							<label class="compra-form-label" for="codarea">Cod. área*</label>
+							<input class="compra-form-input" id="codarea" type="text" placeholder="+54 9" />
+						</div>
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="celular">Celular*</label>
+							<input class="compra-form-input" id="celular" type="text" placeholder="11 1234 5678" />
+						</div>
+					</div>
+
+					<div class="form-checkbox-row">
+						<input type="checkbox" id="terminos" />
+						<label for="terminos">Estoy de acuerdo y acepto los <a href="#">Términos y condiciones</a>, <a href="#">Política de privacidad</a> y <a href="#">Bases y condiciones</a></label>
+					</div>
+
+					<button class="btn-continuar activo" id="btn-continuar" onclick="confirmarDatosPersonales()">Continuar</button>
+				</div>
+
+				<!-- PASO 1: Resumen datos personales -->
+				<div class="datos-resumen-card animar-entrada" id="step-1-resumen" style="display:none;">
+					<div class="datos-resumen-header">
+						<div class="datos-resumen-header-left">
+							<div class="datos-resumen-step">✓</div>
+							<span class="datos-resumen-titulo">Datos personales</span>
+						</div>
+					</div>
+					<div class="datos-resumen-row"><strong>Correo:</strong> <span id="res-email"></span></div>
+					<div class="datos-resumen-row"><strong>Nombre y Apellido:</strong> <span id="res-nombre"></span></div>
+					<div class="datos-resumen-row"><strong>DNI:</strong> <span id="res-documento"></span></div>
+					<div class="datos-resumen-row"><strong>Teléfono:</strong> <span id="res-telefono"></span></div>
+				</div>
+
+				<!-- PASO 2: Colapsado (visible al inicio) -->
+				<div class="compra-step-collapsed animar-entrada" id="step-2-collapsed">
+					<div class="step-number">2</div>
+					<span class="step-label">Envío</span>
+				</div>
+
+				<!-- PASO 2: Formulario envío -->
+				<div class="envio-card animar-entrada" id="step-2-form" style="display:none;">
+					<div class="form-card-header">
+						<div class="form-card-header-left">
+							<div class="envio-step-num">2</div>
+							<div>
+								<p class="form-card-title">Envío</p>
+								<p class="form-card-subtitle">Ingresá tus datos de envío para recibir tu pedido.</p>
+							</div>
+						</div>
+						<p class="autofill-hint" onclick="rellenarEnvio()">Rellenar formulario</p>
+					</div>
+
+					<div class="compra-form-row">
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="provincia">Provincia*</label>
+							<input class="compra-form-input" id="provincia" type="text" placeholder="Córdoba" />
+						</div>
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="ciudad">Ciudad*</label>
+							<input class="compra-form-input" id="ciudad" type="text" placeholder="Ciudad" />
+						</div>
+					</div>
+
+					<div class="compra-form-row">
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="direccion">Dirección*</label>
+							<input class="compra-form-input" id="direccion" type="text" placeholder="Av. San Martín, 123" />
+						</div>
+						<div class="compra-form-field compra-form-field--small">
+							<label class="compra-form-label" for="codpostal">CP*</label>
+							<input class="compra-form-input" id="codpostal" type="text" placeholder="1234" />
+						</div>
+					</div>
+
+					<p class="envio-nota">Recibirás actualizaciones sobre el estado de tu envío por correo electrónico.</p>
+
+					<button class="btn-continuar" id="btn-continuar-envio" onclick="confirmarEnvio()">Continuar</button>
+				</div>
+
+				<!-- PASO 2: Resumen envío -->
+				<div class="datos-resumen-card animar-entrada" id="step-2-resumen" style="display:none;">
+					<div class="datos-resumen-header">
+						<div class="datos-resumen-header-left">
+							<div class="datos-resumen-step">✓</div>
+							<span class="datos-resumen-titulo">Envío</span>
+						</div>
+					</div>
+					<div class="datos-resumen-row"><strong>Provincia y Ciudad:</strong> <span id="res-provincia-ciudad"></span></div>
+					<div class="datos-resumen-row"><strong>Dirección:</strong> <span id="res-direccion"></span></div>
+				</div>
+
+				<!-- PASO 3: Pago (colapsado) -->
+				<div class="compra-step-collapsed animar-entrada" id="step-3-collapsed">
+					<div class="step-number">3</div>
+					<span class="step-label">Pago</span>
+				</div>
+
+				<!-- PASO 3: Formulario pago -->
+				<div class="envio-card animar-entrada" id="step-3-form" style="display:none;">
+					<div class="form-card-header">
+						<div class="form-card-header-left">
+							<div class="envio-step-num">3</div>
+							<div>
+								<p class="form-card-title">Pago</p>
+								<p class="form-card-subtitle">Ingresá los datos de tu tarjeta para completar la compra.</p>
+							</div>
+						</div>
+						<p class="autofill-hint" onclick="rellenarPago()">Rellenar formulario</p>
+					</div>
+
+					<div class="compra-form-field">
+						<label class="compra-form-label" for="num-tarjeta">Numero de tarjeta*</label>
+						<input class="compra-form-input" id="num-tarjeta" type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" />
+					</div>
+
+					<div class="compra-form-row">
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="titular">Nombre del titular*</label>
+							<input class="compra-form-input" id="titular" type="text" placeholder="Nombre" />
+						</div>
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="vencimiento">Fecha de vencimiento*</label>
+							<input class="compra-form-input" id="vencimiento" type="text" placeholder="MM / AA" maxlength="7" />
+						</div>
+					</div>
+
+					<div class="compra-form-row">
+						<div class="compra-form-field compra-form-field--third">
+							<label class="compra-form-label" for="cvv">Codigo de seguridad*</label>
+							<input class="compra-form-input" id="cvv" type="text" placeholder="XXX" maxlength="4" />
+						</div>
+						<div class="compra-form-field">
+							<label class="compra-form-label" for="dni-titular">DNI del titular de la tarjeta*</label>
+							<input class="compra-form-input" id="dni-titular" type="text" placeholder="12345678" />
+						</div>
+					</div>
+
+					<p class="envio-nota">Verificá los datos de tu tarjeta antes de confirmar el pago.</p>
+
+					<button class="btn-continuar" id="btn-confirmar-compra" onclick="confirmarCompra()">Confirmar compra</button>
+				</div>
+
+				<div class="compra-exito-card animar-entrada" id="step-exito" style="display:none;">
+					<img src="utilidades/checkmarkicon.png" alt="Compra exitosa" class="exito-icon" />
+					<h2 class="exito-titulo">¡Tu compra ha sido realizada con éxito!</h2>
+					<p class="exito-subtitulo">Gracias por tu compra. Pronto recibirás información sobre el estado de tu pedido.</p>
+					<div class="volver-carrito">
+						<a href="home.html"><img class="back-icon" src="utilidades/backicon.png">VOLVER AL HOME</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="resumen-card-compra animar-entrada">
+				<p class="resumen-title">RESUMEN DE MI COMPRA</p>
+				<hr class="resumen-divider" />
+				<div class="resumen-items" id="resumen-items">
+					<p style="font-size:14px; color:rgba(255,255,255,0.4);">Cargando carrito...</p>
+				</div>
+				<hr class="resumen-divider" />
+				<div class="resumen-total">
+					<span class="total-label">Total</span>
+					<span class="total-valor" id="total-valor">$0</span>
+				</div>
+				<div class="volver-carrito">
+					<a href="entradas.html"><img class="back-icon" src="utilidades/backicon.png">VOLVER AL CARRITO</a>
+				</div>
+			</div>
+
+		</section>
+	</div>
+
+	<footer>
+		<img src="utilidades/footer.png" alt="Footer" />
+	</footer>
+
+	<script src="compra.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
